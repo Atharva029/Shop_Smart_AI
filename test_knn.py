@@ -8,6 +8,7 @@ import pandas as pd
 import numpy as np
 from sklearn.neighbors import NearestNeighbors
 from sklearn.preprocessing import StandardScaler
+import os
 
 def test_knn_model():
     """Test the KNN model training and prediction"""
@@ -18,6 +19,11 @@ def test_knn_model():
     try:
         # Load dataset
         csv_path = 'nutrition_with_co2_with_refined_categories.csv'
+        if not os.path.exists(csv_path):
+            # Try to find the file in the same directory as this script
+            script_dir = os.path.dirname(os.path.abspath(__file__))
+            csv_path = os.path.join(script_dir, 'nutrition_with_co2_with_refined_categories.csv')
+        
         df = pd.read_csv(csv_path)
         print(f"✅ Dataset loaded: {len(df)} food items")
         

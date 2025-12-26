@@ -34,6 +34,11 @@ food_names = None
 def load_nutrition_dataset():
     try:
         csv_path = 'nutrition_with_co2_with_refined_categories.csv'
+        if not os.path.exists(csv_path):
+            # Try to find the file in the same directory as this script
+            script_dir = os.path.dirname(os.path.abspath(__file__))
+            csv_path = os.path.join(script_dir, 'nutrition_with_co2_with_refined_categories.csv')
+        
         if os.path.exists(csv_path):
             df = pd.read_csv(csv_path)
             # Convert to list of dictionaries for easier processing
@@ -58,8 +63,12 @@ def train_knn_model():
     try:
         csv_path = 'nutrition_with_co2_with_refined_categories.csv'
         if not os.path.exists(csv_path):
-            print("Dataset not found for KNN training")
-            return False
+            # Try to find the file in the same directory as this script
+            script_dir = os.path.dirname(os.path.abspath(__file__))
+            csv_path = os.path.join(script_dir, 'nutrition_with_co2_with_refined_categories.csv')
+            if not os.path.exists(csv_path):
+                print("Dataset not found for KNN training")
+                return False
         
         # Load dataset
         df = pd.read_csv(csv_path)
